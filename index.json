@@ -1019,5 +1019,20 @@
     "version": "1.0.0",
     "type": "http",
     "url": "https://raw.githubusercontent.com/Misyra/campus-auth-tasks/master/tasks/sicau.json"
+  },
+  {
+    "id": "ahpu",
+    "name": "安徽工程大学校园网登录（锐捷 SAM，需选择运营商）",
+    "description": "适用于安徽工程大学锐捷 SAM 门户（sam.ahpu.edu.cn）：账号密码在 iframe 内填写，登录后需选择运营商。运营商在方案的「运营商」字段填写（联通/移动/电信）。",
+    "tags": [
+      "安徽工程大学",
+      "AHPU",
+      "锐捷",
+      "SAM"
+    ],
+    "author": "west1024",
+    "version": "1.0.0",
+    "type": "browser",
+    "url": "https://raw.githubusercontent.com/Misyra/campus-auth-tasks/master/tasks/ahpu.json"
   }
 ]

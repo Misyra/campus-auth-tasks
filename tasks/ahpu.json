@@ -1,0 +1,116 @@
+{
+  "type": "browser",
+  "id": "ahpu",
+  "name": "安徽工程大学校园网登录（锐捷 SAM，需选择运营商）",
+  "description": "适用于安徽工程大学锐捷 SAM 门户（sam.ahpu.edu.cn）：账号密码在 ssoIframeContainer 内填写，点击「立即登录」后在弹窗中选择运营商并确认。运营商取自方案的「运营商」字段（填联通/移动/电信，按弹窗文字模糊匹配）。作者在联通网络下实测。注意：开启无感认证后设备可能直接在线、门户或登录表单不可达，此时本任务不适用。",
+  "metadata": {
+    "author": "west1024",
+    "school": "安徽工程大学",
+    "device": "锐捷 SAM 门户",
+    "portal": "sam.ahpu.edu.cn",
+    "created": "2026-11-29"
+  },
+  "url": "{{LOGIN_URL}}",
+  "timeout": 180000,
+  "navigation_wait": 1.5,
+  "step_delay": 0.3,
+  "reveal_hidden": false,
+  "variables": {
+    "username": "{{USERNAME}}",
+    "password": "{{PASSWORD}}",
+    "isp": "{{ISP}}"
+  },
+  "steps": [
+    {
+      "id": "check_isp",
+      "type": "eval",
+      "description": "确认方案里已填写运营商，避免空值匹配到第一张服务卡",
+      "script": "(() => { const isp = String('{{isp}}' || '').trim(); if (!isp || isp.indexOf('{{') >= 0) throw new Error('请在方案中填写运营商（联通/移动/电信）'); return true; })()"
+    },
+    {
+      "id": "close_notice",
+      "type": "click",
+      "description": "关闭进入页面时的通知公告弹窗（无弹窗时跳过）",
+      "selector": "button.ant-btn-primary:visible:has-text(\"确定\")",
+      "timeout": 5000,
+      "required": false
+    },
+    {
+      "id": "fill_username",
+      "type": "input",
+      "description": "在 ssoIframeContainer 内填写账号",
+      "frame": "iframe.ssoIframeContainer",
+      "selector": "#nameInput",
+      "value": "{{username}}",
+      "clear": true,
+      "timeout": 20000
+    },
+    {
+      "id": "fill_password",
+      "type": "input",
+      "description": "在 ssoIframeContainer 内填写密码",
+      "frame": "iframe.ssoIframeContainer",
+      "selector": "input[type='password']",
+      "value": "{{password}}",
+      "clear": true,
+      "timeout": 20000
+    },
+    {
+      "id": "wait_login_button",
+      "type": "wait",
+      "description": "等待「立即登录」按钮出现",
+      "frame": "iframe.ssoIframeContainer",
+      "selector": "#submitBtn",
+      "timeout": 15000
+    },
+    {
+      "id": "click_login",
+      "type": "click",
+      "description": "点击「立即登录」",
+      "frame": "iframe.ssoIframeContainer",
+      "selector": "#submitBtn",
+      "timeout": 10000
+    },
+    {
+      "id": "wait_isp_option",
+      "type": "wait",
+      "description": "等待运营商选择弹窗中的 {{isp}} 选项（密码错误时不会出现）",
+      "selector": "#relationInfo .service-box:visible:has-text(\"{{isp}}\")",
+      "timeout": 20000
+    },
+    {
+      "id": "select_isp",
+      "type": "click",
+      "description": "选择运营商 {{isp}}",
+      "selector": "#relationInfo .service-box:visible:has-text(\"{{isp}}\")",
+      "timeout": 10000
+    },
+    {
+      "id": "wait_isp_confirm",
+      "type": "wait",
+      "description": "等待运营商弹窗的「确定」按钮",
+      "selector": "button.ant-btn-primary:visible:has-text(\"确定\")",
+      "timeout": 10000
+    },
+    {
+      "id": "confirm_isp",
+      "type": "click",
+      "description": "点击「确定」提交运营商选择",
+      "selector": "button.ant-btn-primary:visible:has-text(\"确定\")",
+      "timeout": 10000
+    },
+    {
+      "id": "wait_auth_result",
+      "type": "sleep",
+      "description": "等待认证结果与页面跳转",
+      "duration": 2000
+    }
+  ],
+  "on_success": {
+    "message": "登录成功"
+  },
+  "on_failure": {
+    "message": "登录失败，请检查账号密码、运营商选择或认证地址",
+    "screenshot": true
+  }
+}
