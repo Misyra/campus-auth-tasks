@@ -1034,5 +1034,20 @@
     "version": "1.0.0",
     "type": "browser",
     "url": "https://raw.giteeusercontent.com/Misyra/campus-auth-tasks/raw/master/tasks/ahpu.json"
+  },
+  {
+    "id": "cczu-huaide",
+    "name": "常州大学怀德学院校园网登录（锐捷 SAM，需选择运营商）",
+    "description": "适用于常州大学怀德学院锐捷 SAM 门户：账号密码在 ssoIframeContainer 内填写，点击「立即登录」后弹出运营商选择弹窗，按方案的运营商字段（电信/联通/移动）选中并点击「确定」完成认证",
+    "tags": [
+      "常州大学怀德学院",
+      "CCZU",
+      "锐捷",
+      "SAM"
+    ],
+    "author": "Suzuharano",
+    "version": "1.0.0",
+    "type": "browser",
+    "url": "https://raw.giteeusercontent.com/Misyra/campus-auth-tasks/raw/master/tasks/cczu-huaide.json"
   }
 ]
