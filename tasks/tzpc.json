@@ -1,0 +1,67 @@
+{
+  "type": "browser",
+  "id": "tzpc",
+  "name": "泰州职业技术学院校园网登录（ePortal，可选运营商）",
+  "description": "适用于泰州职业技术学院 ePortal 门户：依次填写账号 #username、密码 #pwd，再从 #selectDisname 下拉中按运营商文字选择（#serviceShowHide 为选项卡容器；页面默认可能已选「移动」，故该步设为非必需，无匹配时自动跳过），最后点击 #loginLink_div 提交。运营商在方案的「运营商」字段填写。",
+  "metadata": {
+    "author": "Walker98480",
+    "school": "泰州职业技术学院",
+    "device": "ePortal",
+    "created": "2026-12-12"
+  },
+  "url": "{{LOGIN_URL}}",
+  "timeout": 30000,
+  "navigation_wait": 1,
+  "step_delay": 0.5,
+  "reveal_hidden": false,
+  "variables": {},
+  "steps": [
+    {
+      "id": "username_input",
+      "type": "input",
+      "description": "填写账号",
+      "selector": "#username",
+      "value": "{{USERNAME}}",
+      "clear": true
+    },
+    {
+      "id": "password_input",
+      "type": "input",
+      "description": "填写密码",
+      "selector": "#pwd",
+      "value": "{{PASSWORD}}",
+      "clear": true
+    },
+    {
+      "id": "select_isp",
+      "type": "click_select",
+      "description": "展开运营商下拉并按 ISP 文本选择；页面默认可能已选「移动」，故设为非必需",
+      "selector": "#selectDisname",
+      "option_selector": "#serviceShowHide",
+      "value": "{{ISP}}",
+      "select_delay": 500,
+      "required": false
+    },
+    {
+      "id": "submit_login",
+      "type": "click",
+      "description": "点击登录按钮",
+      "selector": "#loginLink_div",
+      "required": true
+    },
+    {
+      "id": "wait_after_submit",
+      "type": "sleep",
+      "description": "等待提交后的页面反馈",
+      "duration": 1000,
+      "required": false
+    }
+  ],
+  "on_success": {
+    "message": "登录成功"
+  },
+  "on_failure": {
+    "message": "登录失败",
+    "screenshot": true
+  }
+}
